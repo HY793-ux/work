@@ -1,0 +1,452 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        07/25/2026  20:37:39  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\KAIL5\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\game.obj, .\Objects\key.obj TO .\Objects\snakegamr PRINT (.\List
+>> ings\snakegamr.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\game.obj (GAME)
+  .\Objects\key.obj (KEY)
+  D:\KAIL5\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\KAIL5\C51\LIB\C51S.LIB (?C?SIDIV)
+  D:\KAIL5\C51\LIB\C51S.LIB (RAND)
+  D:\KAIL5\C51\LIB\C51S.LIB (?C_INIT)
+  D:\KAIL5\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  .\Objects\snakegamr (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     004CH     UNIT         ?DT?GAME
+            DATA    0054H     0004H     UNIT         ?DT?RAND?RAND
+            DATA    0058H     0003H     UNIT         ?DT?KEY
+            IDATA   005BH     0018H     UNIT         ?ID?GAME
+            IDATA   0073H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0005H     UNIT         ?PR?MATRIXLED_INIT?KEY
+                    0008H     0003H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     00CCH     UNIT         ?PR?MOVE_SCENE?GAME
+            CODE    00DAH     008CH     UNIT         ?C_C51STARTUP
+            CODE    0166H     008BH     UNIT         ?C?LIB_CODE
+            CODE    01F1H     006CH     UNIT         ?PR?GAME_KEYHANDER?GAME
+            CODE    025DH     005CH     UNIT         ?PR?TIMER0_ROUTINE?GAME
+            CODE    02B9H     004DH     UNIT         ?PR?RAND?RAND
+            CODE    0306H     0049H     UNIT         ?PR?FOOD_HANDLER?GAME
+            CODE    034FH     0038H     UNIT         ?PR?BODY_HANDLER?GAME
+            CODE    0387H     002FH     UNIT         ?C_INITSEG
+            CODE    03B6H     002DH     UNIT         ?PR?__74HC595_WRITEBYTE?KEY
+            CODE    03E3H     001DH     UNIT         ?PR?FOODLOCATION_INIT?GAME
+            CODE    0400H     001BH     UNIT         ?PR?KEY?KEY
+            CODE    041BH     001BH     UNIT         ?PR?_MATRIXLED_SHOWCOLUMN?KEY
+            CODE    0436H     001AH     UNIT         ?PR?GET_KEYNUM?KEY
+            CODE    0450H     0017H     UNIT         ?PR?TIMER0INIT?MAIN
+            CODE    0467H     0014H     UNIT         ?PR?GAME_UI?GAME
+            CODE    047BH     0011H     UNIT         ?PR?MAIN?MAIN
+            CODE    048CH     000AH     UNIT         ?PR?HEADLOCATION_INIT?GAME
+
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 2
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\snakegamr (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?PR?TIMER0_ROUTINE?GAME
+  +--> ?PR?MOVE_SCENE?GAME
+  +--> ?PR?GAME_KEYHANDER?GAME
+
+?PR?GAME_KEYHANDER?GAME
+  +--> ?PR?GET_KEYNUM?KEY
+
+?PR?GET_KEYNUM?KEY
+  +--> ?PR?KEY?KEY
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?TIMER0INIT?MAIN
+  +--> ?PR?MATRIXLED_INIT?KEY
+  +--> ?PR?HEADLOCATION_INIT?GAME
+  +--> ?PR?FOODLOCATION_INIT?GAME
+  +--> ?PR?GAME_UI?GAME
+
+?PR?FOODLOCATION_INIT?GAME
+  +--> ?PR?RAND?RAND
+
+?PR?GAME_UI?GAME
+  +--> ?PR?_MATRIXLED_SHOWCOLUMN?KEY
+  +--> ?PR?FOOD_HANDLER?GAME
+  +--> ?PR?BODY_HANDLER?GAME
+
+?PR?_MATRIXLED_SHOWCOLUMN?KEY
+  +--> ?PR?__74HC595_WRITEBYTE?KEY
+
+?PR?FOOD_HANDLER?GAME
+  +--> ?PR?RAND?RAND
+  +--> ?PR?_MATRIXLED_SHOWCOLUMN?KEY
+
+?PR?BODY_HANDLER?GAME
+  +--> ?PR?_MATRIXLED_SHOWCOLUMN?KEY
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\snakegamr (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 3
+
+
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00E8H         PUBLIC        P4
+  B:00A8H.7       PUBLIC        EA
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:047BH         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  B:00A8H.1       PUBLIC        ET0
+  B:0088H.5       PUBLIC        TF0
+  C:0450H         PUBLIC        Timer0Init
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:00B8H.1       PUBLIC        PT0
+  B:0088H.4       PUBLIC        TR0
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          TIMER0INIT
+  C:0450H         LINE#         5
+  C:0450H         LINE#         6
+  C:0450H         LINE#         7
+  C:0453H         LINE#         8
+  C:0456H         LINE#         9
+  C:0459H         LINE#         10
+  C:045CH         LINE#         11
+  C:045EH         LINE#         12
+  C:0460H         LINE#         13
+  C:0462H         LINE#         14
+  C:0464H         LINE#         15
+  C:0466H         LINE#         16
+  -------         ENDPROC       TIMER0INIT
+  -------         PROC          MAIN
+  C:047BH         LINE#         19
+  C:047BH         LINE#         20
+  C:047BH         LINE#         21
+  C:047EH         LINE#         22
+  C:0481H         LINE#         23
+  C:0484H         LINE#         24
+  C:0487H         LINE#         25
+  C:0487H         LINE#         26
+  C:0487H         LINE#         27
+  C:048AH         LINE#         28
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        GAME
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:025DH         PUBLIC        Timer0_Routine
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00E8H         PUBLIC        P4
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 4
+
+
+  D:000AH         PUBLIC        pointer
+  C:048CH         PUBLIC        headlocation_init
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:0467H         PUBLIC        game_UI
+  C:03E3H         PUBLIC        foodlocation_init
+  C:000EH         PUBLIC        move_scene
+  D:000BH         PUBLIC        toward_last
+  I:005BH         PUBLIC        crashflag
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:000CH         PUBLIC        site
+  C:01F1H         PUBLIC        game_keyhander
+  D:0010H         PUBLIC        key_toward
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  I:006AH         PUBLIC        Y
+  D:0011H         PUBLIC        foodsite
+  D:00C8H         PUBLIC        T2CON
+  D:0015H         PUBLIC        i
+  D:0016H         PUBLIC        bodysite
+  C:0306H         PUBLIC        food_handler
+  C:034FH         PUBLIC        body_handler
+  D:0052H         PUBLIC        nodenum
+  D:00D0H         PUBLIC        PSW
+  D:0053H         PUBLIC        toward_current
+  -------         PROC          HEADLOCATION_INIT
+  C:048CH         LINE#         15
+  C:048CH         LINE#         16
+  C:048CH         LINE#         17
+  C:0491H         LINE#         18
+  C:0495H         LINE#         19
+  -------         ENDPROC       HEADLOCATION_INIT
+  -------         PROC          FOODLOCATION_INIT
+  C:03E3H         LINE#         21
+  C:03E3H         LINE#         22
+  C:03E3H         LINE#         23
+  C:03F1H         LINE#         24
+  C:03FFH         LINE#         25
+  -------         ENDPROC       FOODLOCATION_INIT
+  -------         PROC          FOOD_HANDLER
+  C:0306H         LINE#         27
+  C:0306H         LINE#         28
+  C:0306H         LINE#         29
+  C:031CH         LINE#         30
+  C:031CH         LINE#         31
+  C:031EH         LINE#         32
+  C:0325H         LINE#         33
+  C:0333H         LINE#         34
+  C:0341H         LINE#         35
+  C:0341H         LINE#         36
+  -------         ENDPROC       FOOD_HANDLER
+  -------         PROC          BODY_HANDLER
+  C:034FH         LINE#         39
+  C:034FH         LINE#         40
+  C:034FH         LINE#         41
+  C:0352H         LINE#         42
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 5
+
+
+  C:0352H         LINE#         43
+  C:035CH         LINE#         44
+  C:037DH         LINE#         45
+  C:0386H         LINE#         46
+  -------         ENDPROC       BODY_HANDLER
+  -------         PROC          MOVE_SCENE
+  C:000EH         LINE#         48
+  C:000EH         LINE#         49
+  C:000EH         LINE#         50
+  C:0011H         LINE#         51
+  C:0011H         LINE#         52
+  C:001BH         LINE#         53
+  C:001BH         LINE#         54
+  C:0037H         LINE#         55
+  C:0053H         LINE#         56
+  C:0053H         LINE#         57
+  C:0056H         LINE#         59
+  C:005CH         LINE#         60
+  C:005CH         LINE#         61
+  C:0062H         LINE#         62
+  C:0068H         LINE#         63
+  C:0068H         LINE#         64
+  C:0078H         LINE#         65
+  C:0078H         LINE#         66
+  C:0078H         LINE#         67
+  C:0080H         LINE#         68
+  C:008BH         LINE#         69
+  C:0090H         LINE#         70
+  C:0091H         LINE#         71
+  C:0091H         LINE#         72
+  C:0099H         LINE#         73
+  C:00A2H         LINE#         74
+  C:00A8H         LINE#         75
+  C:00A9H         LINE#         76
+  C:00A9H         LINE#         77
+  C:00B1H         LINE#         78
+  C:00BCH         LINE#         79
+  C:00C1H         LINE#         80
+  C:00C2H         LINE#         81
+  C:00C2H         LINE#         82
+  C:00CAH         LINE#         83
+  C:00D3H         LINE#         84
+  C:00D9H         LINE#         85
+  C:00D9H         LINE#         86
+  C:00D9H         LINE#         87
+  -------         ENDPROC       MOVE_SCENE
+  -------         PROC          GAME_UI
+  C:0467H         LINE#         89
+  C:0467H         LINE#         90
+  C:0467H         LINE#         91
+  C:0475H         LINE#         92
+  C:0478H         LINE#         93
+  -------         ENDPROC       GAME_UI
+  -------         PROC          GAME_KEYHANDER
+  C:01F1H         LINE#         96
+  C:01F1H         LINE#         97
+  C:01F1H         LINE#         98
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 6
+
+
+  C:01F4H         LINE#         99
+  C:01F9H         LINE#         100
+  C:020EH         LINE#         101
+  C:0212H         LINE#         102
+  C:0227H         LINE#         103
+  C:022BH         LINE#         104
+  C:0240H         LINE#         105
+  C:0244H         LINE#         106
+  C:0259H         LINE#         107
+  C:025CH         LINE#         108
+  -------         ENDPROC       GAME_KEYHANDER
+  -------         PROC          TIMER0_ROUTINE
+  -------         DO            
+  D:0008H         SYMBOL        count
+  D:0009H         SYMBOL        keycount
+  -------         ENDDO         
+  C:025DH         LINE#         110
+  C:027AH         LINE#         113
+  C:027DH         LINE#         114
+  C:0280H         LINE#         115
+  C:0289H         LINE#         116
+  C:0289H         LINE#         117
+  C:028CH         LINE#         118
+  C:028FH         LINE#         119
+  C:028FH         LINE#         120
+  C:0298H         LINE#         121
+  C:0298H         LINE#         122
+  C:029BH         LINE#         123
+  C:029EH         LINE#         124
+  C:029EH         LINE#         125
+  -------         ENDPROC       TIMER0_ROUTINE
+  -------         ENDMOD        GAME
+
+  -------         MODULE        KEY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  C:03B6H         PUBLIC        __74HC595_WriteByte
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00E8H         PUBLIC        P4
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  B:00B0H.0       PUBLIC        P30
+  D:0098H         PUBLIC        SCON
+  B:00B0H.1       PUBLIC        P31
+  D:0088H         PUBLIC        TCON
+  B:00B0H.2       PUBLIC        P32
+  B:00B0H.3       PUBLIC        P33
+  C:0436H         PUBLIC        get_keynum
+  C:0003H         PUBLIC        MatrixLED_Init
+  C:041BH         PUBLIC        _MatrixLED_ShowColumn
+  C:0400H         PUBLIC        key
+  B:00B0H.5       PUBLIC        RCK
+  B:00B0H.6       PUBLIC        SCK
+  D:00C8H         PUBLIC        T2CON
+  B:00B0H.4       PUBLIC        SER
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 7
+
+
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          KEY
+  C:0400H         LINE#         10
+  C:0400H         LINE#         11
+  C:0400H         LINE#         12
+  C:0403H         LINE#         13
+  C:0406H         LINE#         14
+  C:0409H         LINE#         15
+  C:040CH         LINE#         16
+  C:040FH         LINE#         17
+  C:0412H         LINE#         18
+  C:0415H         LINE#         19
+  C:0418H         LINE#         21
+  C:041AH         LINE#         22
+  -------         ENDPROC       KEY
+  -------         PROC          GET_KEYNUM
+  -------         DO            
+  D:0058H         SYMBOL        key_last
+  D:0059H         SYMBOL        key_current
+  D:005AH         SYMBOL        realkey
+  -------         ENDDO         
+  C:0436H         LINE#         24
+  C:0436H         LINE#         25
+  C:0436H         LINE#         27
+  C:0439H         LINE#         28
+  C:043EH         LINE#         29
+  C:0446H         LINE#         30
+  C:0446H         LINE#         31
+  C:0449H         LINE#         32
+  C:044DH         LINE#         33
+  C:044DH         LINE#         34
+  C:044FH         LINE#         35
+  -------         ENDPROC       GET_KEYNUM
+  -------         PROC          __74HC595_WRITEBYTE
+  D:0005H         SYMBOL        Byte
+  -------         DO            
+  D:0003H         SYMBOL        i
+  -------         ENDDO         
+  C:03B6H         LINE#         40
+  C:03B8H         LINE#         41
+  C:03B8H         LINE#         43
+  C:03BAH         LINE#         44
+  C:03BAH         LINE#         45
+  C:03D6H         LINE#         46
+  C:03D8H         LINE#         47
+  C:03DAH         LINE#         48
+  C:03DEH         LINE#         49
+  C:03E0H         LINE#         50
+  C:03E2H         LINE#         51
+  -------         ENDPROC       __74HC595_WRITEBYTE
+  -------         PROC          MATRIXLED_INIT
+  C:0003H         LINE#         53
+  C:0003H         LINE#         54
+  C:0003H         LINE#         55
+  C:0005H         LINE#         56
+  C:0007H         LINE#         57
+  -------         ENDPROC       MATRIXLED_INIT
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/25/2026  20:37:39  PAGE 8
+
+
+  -------         PROC          _MATRIXLED_SHOWCOLUMN
+  D:0002H         SYMBOL        Column
+  D:0004H         SYMBOL        Data
+  C:041BH         LINE#         59
+  C:041DH         LINE#         60
+  C:041DH         LINE#         61
+  C:0422H         LINE#         62
+  C:0432H         LINE#         63
+  C:0435H         LINE#         64
+  -------         ENDPROC       _MATRIXLED_SHOWCOLUMN
+  -------         ENDMOD        KEY
+
+  -------         MODULE        ?C?SIDIV
+  C:0166H         PUBLIC        ?C?SIDIV
+  -------         ENDMOD        ?C?SIDIV
+
+  -------         MODULE        RAND
+  D:0054H         PUBLIC        ?SRAND?BYTE
+  C:02B9H         PUBLIC        RAND
+  C:02FBH         PUBLIC        _SRAND
+  -------         ENDMOD        RAND
+
+  -------         MODULE        ?C?UIDIV
+  C:019CH         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+Program Size: data=116.0 xdata=0 code=1171
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

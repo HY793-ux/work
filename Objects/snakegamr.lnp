@@ -1,0 +1,5 @@
+".\Objects\main.obj",
+".\Objects\game.obj",
+".\Objects\key.obj" 
+TO ".\Objects\snakegamr" 
+PRINT(".\Listings\snakegamr.m51") RAMSIZE(256) 
