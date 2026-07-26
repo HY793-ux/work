@@ -23,7 +23,7 @@ unsigned char key()
 
 unsigned char get_keynum()
 {
-	static unsigned char key_last,key_current,realkey;
+	static unsigned char key_last,key_current,realkey=3;
 	key_last=key_current;
 	key_current=key();
 	if(key_last!=0&&key_current==0)

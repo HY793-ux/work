@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   KEY                                                                   07/25/2026 14:29:28 PAGE 1   
+C51 COMPILER V9.54   KEY                                                                   07/25/2026 23:44:43 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE KEY
@@ -33,7 +33,7 @@ line level    source
   23          
   24          unsigned char get_keynum()
   25          {
-  26   1        static unsigned char key_last,key_current,realkey;
+  26   1        static unsigned char key_last,key_current,realkey=3;
   27   1        key_last=key_current;
   28   1        key_current=key();
   29   1        if(key_last!=0&&key_current==0)
@@ -62,7 +62,7 @@ line level    source
   52          
   53          void MatrixLED_Init()
   54          {
-C51 COMPILER V9.54   KEY                                                                   07/25/2026 14:29:28 PAGE 2   
+C51 COMPILER V9.54   KEY                                                                   07/25/2026 23:44:43 PAGE 2   
 
   55   1        SCK=0;
   56   1        RCK=0;
