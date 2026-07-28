@@ -1,5 +1,6 @@
 #include <STC89C5xRC.H>
 #include "game.h"
+#include <stdlib.h>
 
 
 void Timer0Init(void)
@@ -19,6 +20,7 @@ void Timer0Init(void)
 int main()
 {
 	Timer0Init();
+	srand(TL0);		//以定时器当前值作为随机种子
 	MatrixLED_Init();
 	headlocation_init();
 	foodlocation_init();

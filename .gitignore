@@ -1,0 +1,4 @@
+# Keil build outputs
+Objects/
+Listings/
+*.uvgui.*

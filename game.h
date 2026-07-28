@@ -1,12 +1,3 @@
-typedef enum{
-	up,
-	down
-} vertical;
-
-typedef enum{
-	left,
-	right
-} horizontal;
 
 typedef struct{
 	int locat_X;
