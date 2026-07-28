@@ -1,0 +1,22 @@
+# Keil MDK 编译生成的文件
+*.axf
+*.bin
+*.hex
+*.elf
+*.map
+*.o
+*.d
+*.crf
+*.dep
+*.lst
+*.lnp
+*.uvguix.*
+*.uvoptx.bak
+*.uvprojx.bak
+DebugConfig/
+Objects/
+Listings/
+
+# 系统文件
+Thumbs.db
+.DS_Store
